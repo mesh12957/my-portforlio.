@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meshack Mwaniki Ngumbau | Professional Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:70px 20px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+}
+
+header h1{
+font-size:3rem;
+font-weight:700;
+letter-spacing:2px;
+}
+
+header p{
+margin-top:15px;
+font-size:1.1rem;
+color:#ddd;
+}
+
+.contact-info{
+margin-top:20px;
+font-size:1rem;
+}
+
+.contact-info a{
+color:#00ffcc;
+text-decoration:none;
+margin:0 10px;
+font-weight:500;
+}
+
+.contact-info a:hover{
+color:#ffd700;
+}
+
+#clock{
+margin-top:15px;
+font-weight:500;
+color:#ffd700;
+}
+
+/* Floating WhatsApp */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px 18px;
+border-radius:50%;
+font-size:22px;
+color:white;
+text-decoration:none;
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+transition:0.3s;
+}
+.whatsapp:hover{
+transform:scale(1.1);
+}
+
+/* SECTION */
+section{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+h2{
+text-align:center;
+margin-bottom:40px;
+font-size:2rem;
+color:#ffd700;
+}
+
+/* SKILLS */
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.skill-card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.skill-card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.highlight{
+border:2px solid #00ffcc;
+box-shadow:0 0 20px rgba(0,255,204,0.6);
+font-weight:600;
+}
+
+/* PROJECT CARDS */
+.card{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+button{
+padding:6px 14px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.view-btn{
+background:#00ffcc;
+}
+
+.delete-btn{
+background:#ff4d4d;
+color:white;
+}
+
+.add-section{
+display:flex;
+gap:10px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+input{
+padding:8px;
+border-radius:6px;
+border:none;
+outline:none;
+}
+
+/* SETTINGS BUTTON */
+.settings{
+position:fixed;
+top:20px;
+right:20px;
+background:#ffd700;
+color:black;
+padding:8px 14px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* SETTINGS PANEL */
+.settings-panel{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.settings-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+width:350px;
+animation:fadeIn 0.3s ease-in-out;
+}
+
+.settings-box h3{
+margin-bottom:20px;
+text-align:center;
+font-weight:600;
+}
+
+.settings-box button{
+width:100%;
+margin-top:10px;
+padding:8px;
+font-weight:600;
+}
+
+.setting-item{
+margin-bottom:15px;
+}
+
+.password-wrapper{
+display:flex;
+align-items:center;
+background:#f0f0f0;
+border-radius:8px;
+padding:5px 10px;
+}
+
+.password-wrapper input{
+flex:1;
+border:none;
+background:transparent;
+outline:none;
+}
+
+.password-wrapper span{
+cursor:pointer;
+}
+
+.close-btn{
+background:#ff4d4d;
+color:white;
+margin-top:10px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+footer{
+text-align:center;
+padding:40px;
+background:rgba(0,0,0,0.5);
+margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="settings" onclick="openSettings()">⚙ Settings</div>
+
+<header>
+<h1>MESHACK MWANIKI NGUMBAU</h1>
+<p>Professional Educator | Data Scientist | Data Engineer | Statistician | Machine Learning & AI Specialist</p>
+
+<div class="contact-info">
+📞 <a href="tel:+254740367627">0740367627</a> |
+📧 <a href="mailto:mwanikingumbau@gmail.com">mwanikingumbau@gmail.com</a> |
+💬 <a href="https://wa.me/254740367627" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<div id="clock"></div>
+</header>
+
+<a href="https://wa.me/254740367627" target="_blank" class="whatsapp">💬</a>
+
+<section>
+<h2>My Skills</h2>
+<div class="skills-grid">
+<div class="skill-card highlight">Data Science, Statistical Modeling, Machine Learning, AI</div>
+<div class="skill-card highlight">Python, SQL, Data Engineering</div>
+<div class="skill-card highlight">HTML, CSS, JavaScript, Web Systems</div>
+<div class="skill-card">Critical Thinking, Creative Problem Solving</div>
+<div class="skill-card">Continuous Learning & Tech Innovation</div>
+</div>
+</section>
+
+<section>
+<h2>My Projects</h2>
+<div id="projects"></div>
+<div class="add-section">
+<input type="text" id="projectName" placeholder="Project Name">
+<input type="url" id="projectURL" placeholder="Project URL">
+<button onclick="addProject()">Add Project</button>
+</div>
+</section>
+
+<section>
+<h2>My HTML Projects</h2>
+<div id="htmlProjects"></div>
+<div class="add-section">
+<input type="text" id="htmlName" placeholder="HTML Project Name">
+<input type="url" id="htmlURL" placeholder="HTML Project URL">
+<button onclick="addHTML()">Add HTML Project</button>
+</div>
+</section>
+
+<section>
+<h2>My Certificates</h2>
+<div id="certificates"></div>
+<div class="add-section">
+<input type="text" id="certName" placeholder="Certificate Name">
+<input type="url" id="certURL" placeholder="Certificate URL">
+<button onclick="addCert()">Add Certificate</button>
+</div>
+</section>
+
+<footer>
+© 2026 Meshack Mwaniki Ngumbau | Professional Portfolio
+</footer>
+
+<div id="settingsPanel" class="settings-panel">
+<div class="settings-box">
+<h3>Portfolio Settings</h3>
+
+<div class="setting-item">
+<label>Current Password</label>
+<div class="password-wrapper">
+<input type="password" id="currentPass">
+<span onclick="toggleVisibility('currentPass')">👁</span>
+</div>
+</div>
+
+<div class="setting-item">
+<label>New Password</label>
+<div class="password-wrapper">
+<input type="password" id="newPass">
+<span onclick="toggleVisibility('newPass')">👁</span>
+</div>
+</div>
+
+<div class="setting-item">
+<label>Confirm New Password</label>
+<div class="password-wrapper">
+<input type="password" id="confirmPass">
+<span onclick="toggleVisibility('confirmPass')">👁</span>
+</div>
+</div>
+
+<button onclick="updatePassword()">Update Password</button>
+<button onclick="closeSettings()" class="close-btn">Close</button>
+</div>
+</div>
+
+<script>
+// INITIALIZE PASSWORD
+if(!localStorage.getItem("portfolioPassword")){
+    localStorage.setItem("portfolioPassword","809037");
+}
+function getPassword(){ return localStorage.getItem("portfolioPassword"); }
+
+// PROMPT WITH EYE ICON
+function promptWithEye(message){
+    return new Promise(resolve=>{
+        let overlay=document.createElement("div");
+        overlay.style.position="fixed"; overlay.style.top="0"; overlay.style.left="0"; overlay.style.width="100%"; overlay.style.height="100%";
+        overlay.style.background="rgba(0,0,0,0.5)";
+        overlay.style.display="flex"; overlay.style.justifyContent="center"; overlay.style.alignItems="center";
+        overlay.style.zIndex="10000";
+
+        let box=document.createElement("div");
+        box.style.background="white"; box.style.padding="20px"; box.style.borderRadius="10px"; box.style.display="flex";
+        box.style.flexDirection="column"; box.style.minWidth="300px";
+
+        let label=document.createElement("label"); label.innerText=message;
+        let input=document.createElement("input"); input.type="password"; input.style.margin="10px 0"; input.style.padding="8px";
+        input.style.borderRadius="6px"; input.style.border="1px solid #ccc";
+
+        let eye=document.createElement("span"); eye.innerText="👁"; eye.style.cursor="pointer"; eye.style.marginLeft="5px";
+        eye.onclick=function(){ input.type=input.type==="password"?"text":"password"; };
+
+        let ok=document.createElement("button"); ok.innerText="OK"; ok.style.marginTop="10px";
+        ok.onclick=function(){
+            if(String(input.value).trim()!==getPassword()){ alert("Incorrect Password"); return; }
+            document.body.removeChild(overlay); resolve(true);
+        };
+
+        let cancel=document.createElement("button"); cancel.innerText="Cancel"; cancel.style.marginTop="5px";
+        cancel.onclick=function(){ document.body.removeChild(overlay); resolve(false); };
+
+        box.appendChild(label); box.appendChild(input); box.appendChild(eye); box.appendChild(ok); box.appendChild(cancel);
+        overlay.appendChild(box); document.body.appendChild(overlay);
+    });
+}
+
+// SETTINGS
+function openSettings(){document.getElementById("settingsPanel").style.display="flex";}
+function closeSettings(){document.getElementById("settingsPanel").style.display="none";}
+window.onclick=function(e){if(e.target===document.getElementById("settingsPanel")) closeSettings();}
+function toggleVisibility(id){let input=document.getElementById(id); input.type=input.type==="password"?"text":"password";}
+
+// UPDATE PASSWORD
+function updatePassword(){
+let current=document.getElementById("currentPass").value.trim();
+let newP=document.getElementById("newPass").value.trim();
+let confirmP=document.getElementById("confirmPass").value.trim();
+if(current!==getPassword()){alert("Current password incorrect"); return;}
+if(newP.length<4){alert("Password must be at least 4 characters"); return;}
+if(newP!==confirmP){alert("New passwords do not match"); return;}
+localStorage.setItem("portfolioPassword",newP);
+alert("Password Updated Successfully");
+document.getElementById("currentPass").value="";
+document.getElementById("newPass").value="";
+document.getElementById("confirmPass").value="";
+closeSettings();
+}
+
+// CREATE CARD (INLINE BUTTONS)
+function createCard(name, url, container){
+    let div = document.createElement("div");
+    div.className = "card";
+    div.style.display = "flex";
+    div.style.justifyContent = "space-between";
+    div.style.alignItems = "center";
+    div.innerHTML = `
+        <span>${name}</span>
+        <div style="display:flex; gap:8px;">
+            <a href="${url}" target="_blank"><button class="view-btn">View</button></a>
+            <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+        </div>
+    `;
+    container.appendChild(div);
+    saveAll();
+}
+
+// DELETE
+async function deleteItem(btn){
+if(await promptWithEye("Enter Password to Delete")){
+btn.parentElement.parentElement.remove();
+saveAll();
+}
+}
+
+// ADD FUNCTIONS
+async function addProject(){ if(await promptWithEye("Enter Password to Add Project")){ if(projectName.value && projectURL.value) createCard(projectName.value,projectURL.value,projects); projectName.value=''; projectURL.value=''; } }
+async function addHTML(){ if(await promptWithEye("Enter Password to Add HTML Project")){ if(htmlName.value && htmlURL.value) createCard(htmlName.value,htmlURL.value,htmlProjects); htmlName.value=''; htmlURL.value=''; } }
+async function addCert(){ if(await promptWithEye("Enter Password to Add Certificate")){ if(certName.value && certURL.value) createCard(certName.value,certURL.value,certificates); certName.value=''; certURL.value=''; } }
+
+// SAVE / LOAD
+function saveAll(){
+localStorage.setItem("projects",projects.innerHTML);
+localStorage.setItem("htmlProjects",htmlProjects.innerHTML);
+localStorage.setItem("certificates",certificates.innerHTML);
+}
+
+function loadAll(){
+projects.innerHTML = localStorage.getItem("projects") || `
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>STUDY HABITS PROJECT</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://mesh77701.github.io/STUDY-HABITS-PROJECT-final-review./" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>MOVIE RATINGS PROJECT</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://mesh77701.github.io/MOVIE-RATINGS-PROJECT./" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Movie Ticket Booking System</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://mesh77701.github.io/Movie-Ticket-Booking-System/" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Caesar Cipher Implementation</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://mesh77701.github.io/Caesar-Cipher-Implementation-in-Python./" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+`;
+
+htmlProjects.innerHTML = localStorage.getItem("htmlProjects") || `<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Bible split project</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://mesh77701.github.io/bible-projrct/" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+`;
+
+certificates.innerHTML = localStorage.getItem("certificates") || `
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Introduction To Python Certificate </span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-HGDFOF8K" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Machine Learning Certificate </span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-M2FFUPXL" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Python Intermediate Certificate </span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-FBN4SZGQ" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Introduction To SQL Certificate</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-5WSXNW49" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Data Science Foundations Certificate</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.mygreatlearning.com/certificate/FENTEPHI?referrer_code=GL0HXONSS4DHM" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Introduction to Artificial Intelligence</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.mygreatlearning.com/certificate/FSALIEEV?referrer_code=GL0HXONSS4DHM" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Applications Of Artificial Intelligence</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.mygreatlearning.com/certificate/RGDSSDJZ?referrer_code=GL0HXONSS4DHM" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Data Visualization certificate</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-DLAZEHDR" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Data literacy with AI certificate</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-QVMGGOQS" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+<div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Data Analytics with AI certificate</span>
+    <div style="display:flex; gap:8px;">
+        <a href="https://www.sololearn.com/certificates/CC-ZTJHH5LK" target="_blank"><button class="view-btn">View</button></a>
+        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+    </div>
+</div>
+`;
+}
+
+// CLOCK
+function updateClock(){
+let now=new Date();
+let options={weekday:'long',year:'numeric',month:'long',day:'numeric'};
+let date=now.toLocaleDateString(undefined,options);
+let time=now.toLocaleTimeString();
+clock.innerHTML=date+" | "+time;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+loadAll();
+</script>
+</body>
+</html>
